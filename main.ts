@@ -1,18 +1,21 @@
 import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 
-// Kimchi cheddar: fried kimchi turns sweet, sharp cheddar melts over a
-// golden base, and the eggs leave the heat glossy so carryover finishes them.
-const entry = `KIMCHI CHEDDAR OMELETTE — spicy, tangy, melty.
-Need: 3 eggs, 60g kimchi, 40g sharp cheddar grated, 10g butter, 1 tsp kimchi juice, 1 scallion sliced, 1/8 tsp fine salt.
-1. Whisk eggs with salt and kimchi juice; rest 5 min (salted eggs cook up tender, never rubbery).
-2. Chop kimchi, squeeze dry in a sieve. 20cm pan, medium-high heat: fry it in 5g butter 2 min until edges caramelise; tip onto a plate.
-3. Same pan, medium heat, remaining 5g butter: pour in eggs, stir 15 sec, tilt to fill gaps.
-4. Scatter kimchi and cheddar; cook 45 sec until base golden, top glossy.
-5. Fold, rest 30 sec, top with scallion.
-Variations: A) Add 50g spam cubes fried with the kimchi. B) Swap cheddar for mozzarella and add a gochujang mayo drizzle.
-Tips: 1) Dry kimchi fries, wet kimchi steams — squeeze it like you mean it. 2) Fry the kimchi first — raw tastes harsh, fried turns sweet. 3) Off the heat while glossy; carryover heat finishes it, rubbery means overcooked.`;
+// Revision entry: kimchi cheddar, spicy, tangy, molten. Kimchi is squeezed
+// dry and fried until caramelised, eggs rest then cook on medium-low heat
+// to soft curds with a golden base and glossy top, and the fold finishes
+// by carryover heat so the omelette stays tender, never rubbery. Served
+// over steamed rice, with quantified spam and gochujang-mayo variations.
+const entry = `KIMCHI CHEDDAR OMELETTE — spicy, tangy, molten.
+Need: 3 large eggs (150g), 60g kimchi squeezed dry, 40g sharp cheddar grated, 10g butter, 1 tsp kimchi juice, 1 scallion sliced, 1/8 tsp salt.
+1. Whisk eggs with salt and kimchi juice 20 sec; rest 5 min — rested eggs cook tender, never rubbery.
+2. 20cm pan, medium-high heat: fry chopped kimchi in 5g butter 2 min until edges caramelise sweetly; tip out.
+3. Same pan, medium-low heat, 5g butter foaming: pour in eggs, stir 15 sec to soft curds, tilt to fill gaps.
+4. Scatter kimchi and cheddar; cook 50 sec until base golden, top glossy.
+5. Fold, rest 30 sec, top with scallion; serve over 150g steamed rice.
+Variations: A) Fry 50g spam cubes with kimchi until crisp. B) Swap cheddar for mozzarella, drizzle gochujang mayo (1 tbsp mayo + 1 tsp gochujang), add 1 tsp toasted sesame.
+Tips: 1) Squeeze kimchi dry: wet steams, dry fries sweet. 2) Fry kimchi first — raw is harsh, fried is caramel. 3) Fold while glossy; carryover heat finishes it.`;
 
-const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+const outDir = resolve(process.env.MAKEFUN_OUTPUT_DIR ?? "/output");
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), entry, "utf8");
